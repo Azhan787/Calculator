@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qoult Calculator - All-in-One Calculator</title>
+    <meta name="description"
+        content="Multiple calculators in one place - Basic, Age, BMI, Percentage, and Discount calculators">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="ri-calculator-line"></i>
+                <h1>Qoult Calculator</h1>
+            </div>
+            <p class="subtitle">All-in-one calculator suite</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="basic">
+                <i class="ri-calculator-line"></i>
+                <span>Basic</span>
+            </button>
+            <button class="tab-btn" data-tab="age">
+                <i class="ri-calendar-line"></i>
+                <span>Age</span>
+            </button>
+            <button class="tab-btn" data-tab="bmi">
+                <i class="ri-heart-pulse-line"></i>
+                <span>BMI</span>
+            </button>
+            <button class="tab-btn" data-tab="percentage">
+                <i class="ri-percent-line"></i>
+                <span>Percentage</span>
+            </button>
+            <button class="tab-btn" data-tab="discount">
+                <i class="ri-price-tag-3-line"></i>
+                <span>Discount</span>
+            </button>
+        </nav>
+
+        <!-- Calculator Sections -->
+        <div class="calculator-container">
+
+            <!-- Basic Calculator -->
+            <div class="calculator-section active" id="basic">
+                <div class="calc-card">
+                    <h2>Basic Calculator</h2>
+                    <div class="display" id="basic-display">0</div>
+                    <div class="basic-buttons">
+                        <button class="btn btn-clear" onclick="clearDisplay()">C</button>
+                        <button class="btn btn-operator" onclick="appendToDisplay('/')">/</button>
+                        <button class="btn btn-operator" onclick="appendToDisplay('*')">×</button>
+                        <button class="btn btn-operator" onclick="deleteLastChar()">⌫</button>
+
+                        <button class="btn" onclick="appendToDisplay('7')">7</button>
+                        <button class="btn" onclick="appendToDisplay('8')">8</button>
+                        <button class="btn" onclick="appendToDisplay('9')">9</button>
+                        <button class="btn btn-operator" onclick="appendToDisplay('-')">-</button>
+
+                        <button class="btn" onclick="appendToDisplay('4')">4</button>
+                        <button class="btn" onclick="appendToDisplay('5')">5</button>
+                        <button class="btn" onclick="appendToDisplay('6')">6</button>
+                        <button class="btn btn-operator" onclick="appendToDisplay('+')">+</button>
+
+                        <button class="btn" onclick="appendToDisplay('1')">1</button>
+                        <button class="btn" onclick="appendToDisplay('2')">2</button>
+                        <button class="btn" onclick="appendToDisplay('3')">3</button>
+                        <button class="btn btn-equals" onclick="calculate()" style="grid-row: span 2;">=</button>
+
+                        <button class="btn" onclick="appendToDisplay('0')" style="grid-column: span 2;">0</button>
+                        <button class="btn" onclick="appendToDisplay('.')">.</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Age Calculator -->
+            <div class="calculator-section" id="age">
+                <div class="calc-card">
+                    <h2>Age Calculator</h2>
+                    <p class="description">Calculate your exact age in years, months, and days</p>
+                    <div class="form-group">
+                        <label for="birthdate">Date of Birth</label>
+                        <input type="date" id="birthdate" class="input-field">
+                    </div>
+                    <button class="btn btn-primary" onclick="calculateAge()">Calculate Age</button>
+                    <div class="result-box" id="age-result" style="display: none;">
+                        <div class="result-item">
+                            <span class="result-label">Years</span>
+                            <span class="result-value" id="years">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Months</span>
+                            <span class="result-value" id="months">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Days</span>
+                            <span class="result-value" id="days">0</span>
+                        </div>
+                    </div>
+                    <div class="additional-info" id="age-additional" style="display: none;">
+                        <p><strong>Total Days:</strong> <span id="total-days">0</span> days</p>
+                        <p><strong>Next Birthday:</strong> <span id="next-birthday">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BMI Calculator -->
+            <div class="calculator-section" id="bmi">
+                <div class="calc-card">
+                    <h2>BMI Calculator</h2>
+                    <p class="description">Calculate your Body Mass Index</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" class="input-field" placeholder="70">
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" class="input-field" placeholder="170">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="calculateBMI()">Calculate BMI</button>
+                    <div class="result-box" id="bmi-result" style="display: none;">
+                        <div class="bmi-value">
+                            <span class="result-label">Your BMI</span>
+                            <span class="result-value large" id="bmi-value">0</span>
+                        </div>
+                        <div class="bmi-category" id="bmi-category"></div>
+                        <div class="bmi-bar">
+                            <div class="bmi-indicator" id="bmi-indicator"></div>
+                        </div>
+                        <div class="bmi-ranges">
+                            <span>Underweight</span>
+                            <span>Normal</span>
+                            <span>Overweight</span>
+                            <span>Obese</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Percentage Calculator -->
+            <div class="calculator-section" id="percentage">
+                <div class="calc-card">
+                    <h2>Percentage Calculator</h2>
+                    <p class="description">Calculate percentages easily</p>
+                    <div class="form-group">
+                        <label>What is <input type="number" id="percent-value" class="inline-input" placeholder="20"> %
+                            of <input type="number" id="percent-total" class="inline-input" placeholder="100"> ?</label>
+                    </div>
+                    <button class="btn btn-primary" onclick="calculatePercentage()">Calculate</button>
+                    <div class="result-box" id="percentage-result" style="display: none;">
+                        <div class="result-item">
+                            <span class="result-label">Result</span>
+                            <span class="result-value large" id="percentage-answer">0</span>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="form-group">
+                        <label><input type="number" id="part-value" class="inline-input" placeholder="25"> is what % of
+                            <input type="number" id="whole-value" class="inline-input" placeholder="100"> ?</label>
+                    </div>
+                    <button class="btn btn-primary" onclick="calculatePercentOf()">Calculate</button>
+                    <div class="result-box" id="percent-of-result" style="display: none;">
+                        <div class="result-item">
+                            <span class="result-label">Result</span>
+                            <span class="result-value large" id="percent-of-answer">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discount Calculator -->
+            <div class="calculator-section" id="discount">
+                <div class="calc-card">
+                    <h2>Discount Calculator</h2>
+                    <p class="description">Calculate discounted prices and savings</p>
+                    <div class="form-group">
+                        <label for="original-price">Original Price ($)</label>
+                        <input type="number" id="original-price" class="input-field" placeholder="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="discount-percent">Discount (%)</label>
+                        <input type="number" id="discount-percent" class="input-field" placeholder="20">
+                    </div>
+                    <button class="btn btn-primary" onclick="calculateDiscount()">Calculate Discount</button>
+                    <div class="result-box" id="discount-result" style="display: none;">
+                        <div class="result-item">
+                            <span class="result-label">Original Price</span>
+                            <span class="result-value" id="original-display">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Discount Amount</span>
+                            <span class="result-value discount-amount" id="discount-amount">$0</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="result-label">Final Price</span>
+                            <span class="result-value large" id="final-price">$0</span>
+                        </div>
+                        <div class="savings-badge">
+                            You save <span id="savings-display">$0</span>!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Qoult Dev Studio. All calculators are free to use.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
